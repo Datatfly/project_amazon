@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block title %}Customer Reviews{% endblock %}
+{% block page_heading %}Customer Reviews &amp; Sentiment{% endblock %}
+{% block page_subheading %}Rating distributions, review content keywords, and negation-aware positive/negative sentiment analysis{% endblock %}
+
+{% block content %}
+<div id="reviews-error"></div>
+
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Rating Count</div>
+    <div class="kpi-value" id="rev-kpi-total">—</div>
+    <div class="kpi-meta">Aggregated customer ratings</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Average Rating</div>
+    <div class="kpi-value" id="rev-kpi-rating">—</div>
+    <div class="kpi-meta">Valid numeric ratings</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Mean Sentiment Score</div>
+    <div class="kpi-value" id="rev-kpi-sentiment">—</div>
+    <div class="kpi-meta">Lexicon score (-1.0 to +1.0)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Positive Products</div>
+    <div class="kpi-value" id="rev-kpi-pos-share">—</div>
+    <div class="kpi-meta">Share with net positive reviews</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Negative Products</div>
+    <div class="kpi-value" id="rev-kpi-neg-share">—</div>
+    <div class="kpi-meta">Share with net negative reviews</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Review Titles Analyzed</div>
+    <div class="kpi-value" id="rev-kpi-snippets">—</div>
+    <div class="kpi-meta">Individual review snippets</div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Rating Distribution</h2>
+        <p class="card-subtitle">Exact star rating frequency across valid product records</p>
+      </div>
+      <span class="badge">Stars</span>
+    </div>
+    <div id="chart-rating-distribution" class="chart-container"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Positive vs. Negative Sentiment Breakdown</h2>
+        <p class="card-subtitle">Distribution across individual customer review title snippets</p>
+      </div>
+      <span class="badge badge-positive">NLP Lexicon</span>
+    </div>
+    <div id="chart-sentiment-donut" class="chart-container"></div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Sentiment by Category</h2>
+        <p class="card-subtitle">Product sentiment breakdown across top categories</p>
+      </div>
+    </div>
+    <div id="chart-sentiment-category" class="chart-container"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Review Sentiment vs. Star Rating Tier</h2>
+        <p class="card-subtitle">Validating text sentiment alignment against numeric product ratings</p>
+      </div>
+    </div>
+    <div id="chart-sentiment-vs-rating" class="chart-container"></div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Top Positive Review Keywords</h2>
+        <p class="card-subtitle">Most frequent praise terms extracted from review titles &amp; content</p>
+      </div>
+      <span class="badge badge-positive">Praise Drivers</span>
+    </div>
+    <div id="chart-keywords-positive" class="chart-container"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Top Negative / Complaint Keywords</h2>
+        <p class="card-subtitle">Most frequent friction terms extracted from customer reviews</p>
+      </div>
+      <span class="badge badge-warning">Pain Points</span>
+    </div>
+    <div id="chart-keywords-negative" class="chart-container"></div>
+  </div>
+</section>
+
+<!-- Real Review Excerpts -->
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Highest-Sentiment Product Reviews</h2>
+        <p class="card-subtitle">Real review excerpts with the strongest positive sentiment scores</p>
+      </div>
+      <span class="badge badge-positive">Positive</span>
+    </div>
+    <div id="sample-positive-reviews" style="display:flex;flex-direction:column;gap:10px;"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Lowest-Sentiment Product Reviews</h2>
+        <p class="card-subtitle">Real review excerpts highlighting quality or usability complaints</p>
+      </div>
+      <span class="badge badge-warning">Negative</span>
+    </div>
+    <div id="sample-negative-reviews" style="display:flex;flex-direction:column;gap:10px;"></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Most Reviewed Products (Unique SKUs)</h2>
+      <p class="card-subtitle">Top 12 products by rating count alongside computed review sentiment</p>
+    </div>
+  </div>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Product</th>
+          <th class="num">Price</th>
+          <th class="num">Rating</th>
+          <th class="num">Rating Count</th>
+          <th>Sentiment</th>
+        </tr>
+      </thead>
+      <tbody id="most-reviewed-body"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

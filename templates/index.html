@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block page_heading %}Executive Overview{% endblock %}
+{% block page_subheading %}Catalog KPIs, category distribution, pricing bands, and top-rated products from amazon.csv{% endblock %}
+
+{% block content %}
+<div id="overview-error"></div>
+
+<!-- KPI Strip -->
+<section class="kpi-grid" aria-label="Key Performance Indicators">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Products</div>
+    <div class="kpi-value" id="kpi-total-products">—</div>
+    <div class="kpi-meta" id="kpi-total-products-sub">Loading...</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Total Categories</div>
+    <div class="kpi-value" id="kpi-total-categories">—</div>
+    <div class="kpi-meta" id="kpi-total-categories-sub">Loading...</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Average Rating</div>
+    <div class="kpi-value" id="kpi-avg-rating">—</div>
+    <div class="kpi-meta">Scale: 1.0 – 5.0 stars</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Average Discount</div>
+    <div class="kpi-value" id="kpi-avg-discount">—</div>
+    <div class="kpi-meta">Mean markdown vs. MRP</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Avg Product Price</div>
+    <div class="kpi-value" id="kpi-avg-price">—</div>
+    <div class="kpi-meta" id="kpi-avg-price-sub">Loading...</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Total Rating Count</div>
+    <div class="kpi-value" id="kpi-total-rating-count">—</div>
+    <div class="kpi-meta">Cumulative customer ratings</div>
+  </div>
+</section>
+
+<!-- Category & Rating Charts -->
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Products by Category</h2>
+        <p class="card-subtitle">Listing volume across top-level departments or subcategories</p>
+      </div>
+      <span class="badge" id="cat-chart-badge">Category</span>
+    </div>
+    <div id="chart-products-by-category" class="chart-container"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Average Rating by Category</h2>
+        <p class="card-subtitle">Mean customer rating (hover to inspect sample size n)</p>
+      </div>
+      <span class="badge badge-positive">Quality</span>
+    </div>
+    <div id="chart-avg-rating-by-category" class="chart-container"></div>
+  </div>
+</section>
+
+<!-- Price & Discount Distributions -->
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Price Distribution</h2>
+        <p class="card-subtitle">Discounted selling price tiers across the catalog (INR)</p>
+      </div>
+      <span class="badge badge-neutral">Pricing</span>
+    </div>
+    <div id="chart-price-distribution" class="chart-container"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Discount Distribution</h2>
+        <p class="card-subtitle">Frequency of products across markdown percentage brackets</p>
+      </div>
+      <span class="badge badge-neutral">Markdowns</span>
+    </div>
+    <div id="chart-discount-distribution" class="chart-container"></div>
+  </div>
+</section>
+
+<!-- Top 10 Products by Rating Count -->
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Top 10 Products by Rating Count</h2>
+      <p class="card-subtitle">Deduplicated by product ID so high-volume SKUs are ranked cleanly without double-counting</p>
+    </div>
+    <span class="badge">Demand Leaders</span>
+  </div>
+  <div class="grid-2" style="align-items:start;">
+    <div id="chart-top10-products" class="chart-container tall"></div>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Product</th>
+            <th class="num">Price</th>
+            <th class="num">Discount</th>
+            <th class="num">Rating</th>
+            <th class="num">Ratings</th>
+          </tr>
+        </thead>
+        <tbody id="top10-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

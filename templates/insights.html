@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Business Insights{% endblock %}
+{% block page_heading %}Business Insights &amp; Data Audit{% endblock %}
+{% block page_subheading %}Automated findings, risk detection, pricing optimization opportunities, and duplicate product_id audit{% endblock %}
+
+{% block topbar_controls %}
+<div class="topbar-controls">
+  <span class="badge badge-info">Full Dataset Audit (Real Calculations)</span>
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="insights-error"></div>
+
+<!-- Executive Insight Cards -->
+<section class="insights-grid" id="insights-cards-grid"></section>
+
+<!-- Correlation & Data Quality Strip -->
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Statistical Correlations (Pearson r)</h2>
+        <p class="card-subtitle">Measured across all complete numeric product records</p>
+      </div>
+      <span class="badge">NumPy / Pandas</span>
+    </div>
+    <div class="kpi-grid" style="grid-template-columns:repeat(3, minmax(0, 1fr));">
+      <div class="kpi-card">
+        <div class="kpi-label">Discount vs Rating</div>
+        <div class="kpi-value" id="corr-disc-rating">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Price vs Rating</div>
+        <div class="kpi-value" id="corr-price-rating">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Price vs Discount</div>
+        <div class="kpi-value" id="corr-price-disc">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Data Cleaning &amp; Quality Summary</h2>
+        <p class="card-subtitle">Records preserved without silently dropping duplicates</p>
+      </div>
+      <span class="badge badge-info">Audit</span>
+    </div>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <tbody>
+          <tr><td>Total CSV Rows Preserved</td><td class="num" id="audit-raw-rows">—</td></tr>
+          <tr><td>Unique Product IDs</td><td class="num" id="audit-unique-ids">—</td></tr>
+          <tr><td>Repeated Product ID Groups</td><td class="num" id="audit-dup-groups">—</td></tr>
+          <tr><td>Non-Numeric Ratings Coerced to NaN</td><td class="num" id="audit-coerced-ratings">—</td></tr>
+          <tr><td>Missing Rating Count Rows</td><td class="num" id="audit-missing-rc">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Risk & Opportunity Tables -->
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">High-Discount, Low-Rating Risk SKUs</h2>
+        <p class="card-subtitle">Products with ≥60% discount yet customer rating ≤3.5 ★</p>
+      </div>
+      <span class="badge badge-warning">Action Needed</span>
+    </div>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th class="num">Price</th>
+            <th class="num">Discount</th>
+            <th class="num">Rating</th>
+            <th class="num">Ratings</th>
+          </tr>
+        </thead>
+        <tbody id="risk-products-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Margin Recovery Candidates</h2>
+        <p class="card-subtitle">High-rating (≥4.3 ★), high-demand SKUs currently discounted ≥60%</p>
+      </div>
+      <span class="badge badge-positive">Pricing Upside</span>
+    </div>
+    <div class="table-wrapper">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th class="num">Price</th>
+            <th class="num">Discount</th>
+            <th class="num">Rating</th>
+            <th class="num">Ratings</th>
+          </tr>
+        </thead>
+        <tbody id="margin-candidates-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Duplicate Investigation Table -->
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Duplicate Product ID Investigation</h2>
+      <p class="card-subtitle">Top repeated product IDs showing how many distinct referral links, rating counts, and prices exist across snapshots</p>
+    </div>
+    <span class="badge badge-info">No Rows Deleted</span>
+  </div>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Product ID</th>
+          <th>Product Name</th>
+          <th class="num">Occurrences</th>
+          <th class="num">Distinct Links</th>
+          <th class="num">Distinct Rating Counts</th>
+          <th class="num">Distinct Prices</th>
+        </tr>
+      </thead>
+      <tbody id="duplicate-audit-body"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

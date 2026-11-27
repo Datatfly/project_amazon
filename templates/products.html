@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Products Analysis{% endblock %}
+{% block page_heading %}Products Analysis{% endblock %}
+{% block page_subheading %}Search, filter, sort, inspect detailed product attributes, and compare up to 4 SKUs side by side{% endblock %}
+
+{% block content %}
+<div id="products-error"></div>
+
+<!-- Search & Sort Controls -->
+<section class="card">
+  <div class="filter-bar">
+    <div class="filter-field grow">
+      <label for="product-search-input" class="control-label">Search Products</label>
+      <input type="text" id="product-search-input" class="text-input" placeholder="Search by product name, ID (e.g. B07...), category, or keyword...">
+    </div>
+
+    <div class="filter-field">
+      <label for="product-min-rating" class="control-label">Min Rating</label>
+      <select id="product-min-rating" class="select-input">
+        <option value="">All Ratings</option>
+        <option value="4.5">4.5 ★ &amp; above</option>
+        <option value="4.0">4.0 ★ &amp; above</option>
+        <option value="3.5">3.5 ★ &amp; above</option>
+        <option value="3.0">3.0 ★ &amp; above</option>
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label for="product-sort-by" class="control-label">Sort By</label>
+      <select id="product-sort-by" class="select-input">
+        <option value="rating_count">Rating Count</option>
+        <option value="rating">Rating</option>
+        <option value="price">Discounted Price</option>
+        <option value="actual_price">Actual Price</option>
+        <option value="discount">Discount %</option>
+        <option value="name">Product Name</option>
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label for="product-sort-order" class="control-label">Order</label>
+      <select id="product-sort-order" class="select-input">
+        <option value="desc">Descending</option>
+        <option value="asc">Ascending</option>
+      </select>
+    </div>
+
+    <button id="product-search-btn" type="button" class="btn btn-primary">Search</button>
+  </div>
+
+  <div class="status-banner" style="margin-top:14px;">
+    <span>Matches: <strong id="prod-stat-matches">—</strong></span>
+    <span>Avg Price: <strong id="prod-stat-price">—</strong></span>
+    <span>Avg Rating: <strong id="prod-stat-rating">—</strong></span>
+    <span>Avg Discount: <strong id="prod-stat-discount">—</strong></span>
+  </div>
+</section>
+
+<!-- Side-by-Side Comparison Panel (visible when >= 1 product selected) -->
+<section class="card compare-panel" id="compare-panel" style="display:none;">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Product Comparison</h2>
+      <p class="card-subtitle">Compare selected products across price, savings, rating, volume, and sentiment</p>
+    </div>
+    <button type="button" id="clear-compare-btn" class="btn btn-ghost btn-sm">Clear Comparison</button>
+  </div>
+  <div class="compare-chips" id="compare-chips"></div>
+  <div class="grid-1-2" style="align-items:start;">
+    <div id="chart-product-compare" class="chart-container short"></div>
+    <div class="table-wrapper" id="compare-table-wrapper"></div>
+  </div>
+</section>
+
+<!-- Products Grid -->
+<section class="products-grid" id="products-grid"></section>
+
+<!-- Pagination -->
+<div class="card">
+  <div class="pagination-bar">
+    <span id="pagination-info" style="color:var(--text-muted);font-size:13px;">Loading...</span>
+    <div style="display:flex;gap:8px;">
+      <button type="button" id="prev-page-btn" class="btn btn-ghost btn-sm">← Previous</button>
+      <button type="button" id="next-page-btn" class="btn btn-ghost btn-sm">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- Product Detail Modal -->
+<div class="modal-backdrop" id="product-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 id="modal-product-title" style="margin:0;font-size:16.5px;line-height:1.4;">Product Details</h2>
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">×</button>
+    </div>
+    <div id="modal-product-body"></div>
+  </div>
+</div>
+{% endblock %}

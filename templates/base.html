@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Amazon Analytics{% endblock %} · Commercial BI Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" defer></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+</head>
+<body data-page="{{ active_page }}">
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark">A</div>
+        <div>
+          <div class="brand-title">Amazon Analytics</div>
+          <div class="brand-subtitle">Product &amp; Pricing Intelligence</div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Workspace</div>
+      <ul class="nav-menu">
+        <li>
+          <a href="{{ url_for('index_page') }}" class="nav-link {% if active_page == 'overview' %}active{% endif %}">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            Overview
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('products_page') }}" class="nav-link {% if active_page == 'products' %}active{% endif %}">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            Products Analysis
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('categories_page') }}" class="nav-link {% if active_page == 'categories' %}active{% endif %}">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <circle cx="4" cy="6" r="1"></circle>
+              <circle cx="4" cy="12" r="1"></circle>
+              <circle cx="4" cy="18" r="1"></circle>
+            </svg>
+            Category Analysis
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('pricing_page') }}" class="nav-link {% if active_page == 'pricing' %}active{% endif %}">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            Pricing Analysis
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('reviews_page') }}" class="nav-link {% if active_page == 'reviews' %}active{% endif %}">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            Customer Reviews
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('insights_page') }}" class="nav-link {% if active_page == 'insights' %}active{% endif %}">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            Business Insights
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <strong>Dataset Source</strong>
+        <span>data/amazon.csv</span>
+        <div id="sidebar-dataset-meta" style="margin-top:4px;">Loading dataset...</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu">☰</button>
+          <div>
+            <h1 class="page-title">{% block page_heading %}{% endblock %}</h1>
+            <p class="page-subtitle">{% block page_subheading %}{% endblock %}</p>
+          </div>
+        </div>
+
+        {% block topbar_controls %}
+        <div class="topbar-controls">
+          <div class="control-group">
+            <label for="global-category-filter" class="control-label">Category</label>
+            <select id="global-category-filter" class="select-input">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+          <label class="toggle-pill" title="Deduplicate repeated product_id snapshot listings">
+            <input type="checkbox" id="global-dedup-toggle">
+            <span>Unique Product IDs</span>
+          </label>
+        </div>
+        {% endblock %}
+      </header>
+
+      <main class="page-body">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+</body>
+</html>

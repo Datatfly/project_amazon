@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Category Analysis{% endblock %}
+{% block page_heading %}Category Analysis{% endblock %}
+{% block page_subheading %}Product counts, pricing structures, customer ratings, and discount comparison across categories{% endblock %}
+
+{% block content %}
+<div id="categories-error"></div>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Products Count per Category</h2>
+        <p class="card-subtitle">Total catalog footprint across Level-1 departments</p>
+      </div>
+      <span class="badge">Volume</span>
+    </div>
+    <div id="chart-cat-counts" class="chart-container"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Average Price per Category</h2>
+        <p class="card-subtitle">Mean Actual (MRP) vs. Discounted selling price (₹)</p>
+      </div>
+      <span class="badge badge-neutral">Value</span>
+    </div>
+    <div id="chart-cat-prices" class="chart-container"></div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Average Rating per Category</h2>
+        <p class="card-subtitle">Sorted from highest to lowest mean customer rating</p>
+      </div>
+      <span class="badge badge-positive">Satisfaction</span>
+    </div>
+    <div id="chart-cat-ratings" class="chart-container"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Discount Comparison Between Categories</h2>
+        <p class="card-subtitle">Average markdown depth (%) and savings per category</p>
+      </div>
+      <span class="badge">Promotions</span>
+    </div>
+    <div id="chart-cat-discounts" class="chart-container"></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Level-2 Subcategory Drill-Down</h2>
+      <p class="card-subtitle">Top 15 subcategories (filtered by selected top-level category if active)</p>
+    </div>
+    <span class="badge badge-info">Hierarchy</span>
+  </div>
+  <div id="chart-subcategories" class="chart-container tall"></div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Category Performance Summary Table</h2>
+      <p class="card-subtitle">Complete breakdown of listings, unique SKUs, prices, discounts, and ratings</p>
+    </div>
+  </div>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th class="num">Listings</th>
+          <th class="num">Unique IDs</th>
+          <th class="num">Avg Price</th>
+          <th class="num">Median Price</th>
+          <th class="num">Avg MRP</th>
+          <th class="num">Avg Discount</th>
+          <th class="num">Avg Rating</th>
+          <th class="num">Total Ratings</th>
+        </tr>
+      </thead>
+      <tbody id="categories-table-body"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

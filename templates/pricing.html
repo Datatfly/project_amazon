@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Pricing Analysis{% endblock %}
+{% block page_heading %}Pricing &amp; Discount Analysis{% endblock %}
+{% block page_subheading %}Actual vs. discounted price relationships, markdown extremes, category discounts, and price spreads{% endblock %}
+
+{% block content %}
+<div id="pricing-error"></div>
+
+<section class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Avg Actual Price</div>
+    <div class="kpi-value" id="price-kpi-actual">—</div>
+    <div class="kpi-meta">Mean original MRP</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Avg Discounted Price</div>
+    <div class="kpi-value" id="price-kpi-discounted">—</div>
+    <div class="kpi-meta">Mean selling price</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Avg Customer Savings</div>
+    <div class="kpi-value" id="price-kpi-savings">—</div>
+    <div class="kpi-meta">Actual minus discounted</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Median Discount</div>
+    <div class="kpi-value" id="price-kpi-median-disc">—</div>
+    <div class="kpi-meta">50th percentile markdown</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Maximum Discount</div>
+    <div class="kpi-value" id="price-kpi-max-disc">—</div>
+    <div class="kpi-meta">Steepest catalog markdown</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Price Correlation (r)</div>
+    <div class="kpi-value" id="price-kpi-corr">—</div>
+    <div class="kpi-meta">Actual vs. discounted price</div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Actual Price vs. Discounted Price</h2>
+        <p class="card-subtitle">Each point represents a product colored by discount % with OLS regression trendline</p>
+      </div>
+      <span class="badge">Regression</span>
+    </div>
+    <div id="chart-actual-vs-discounted" class="chart-container tall"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Average vs. Median Discount by Category</h2>
+        <p class="card-subtitle">Comparing mean and median markdown percentages across categories</p>
+      </div>
+      <span class="badge badge-positive">Markdown Strategy</span>
+    </div>
+    <div id="chart-pricing-cat-discount" class="chart-container tall"></div>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Price Distribution (MRP vs. Discounted)</h2>
+        <p class="card-subtitle">How discounts shift products down into lower consumer price brackets</p>
+      </div>
+    </div>
+    <div id="chart-pricing-distribution" class="chart-container"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Price Spread Across Major Categories</h2>
+        <p class="card-subtitle">Log-scale box plot showing median, IQR, and price dispersion</p>
+      </div>
+    </div>
+    <div id="chart-pricing-boxes" class="chart-container"></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Highest Discount Products (Top 15 Unique SKUs)</h2>
+      <p class="card-subtitle">Ranked by discount percentage and absolute rupee savings</p>
+    </div>
+    <span class="badge badge-positive">Deepest Markdowns</span>
+  </div>
+  <div class="table-wrapper">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Product</th>
+          <th class="num">Actual Price</th>
+          <th class="num">Discounted Price</th>
+          <th class="num">Savings</th>
+          <th class="num">Discount</th>
+          <th class="num">Rating</th>
+        </tr>
+      </thead>
+      <tbody id="highest-discount-body"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
